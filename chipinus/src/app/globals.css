@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --navy-900: #081736;
+  --navy-800: #0f2958;
+  --navy-700: #173c72;
+  --navy-600: #2a4c82;
+  --cream-100: #f7f7f8;
+  --cream-200: #eceef2;
+  --red-600: #bf2c3a;
+  --red-500: #d94a4a;
+  --gold-500: #dfb953;
+  --mint-300: #b9e0c5;
+  --steel-200: #c8d1e0;
+  --ink-900: #0d0f14;
+}
+
+@theme inline {
+  --color-background: var(--cream-100);
+  --color-foreground: var(--ink-900);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-red-600: var(--red-600);
+  --color-red-500: var(--red-500);
+  --color-gold-500: var(--gold-500);
+  --color-mint-300: var(--mint-300);
+  --color-steel-200: var(--steel-200);
+  --color-ink-900: var(--ink-900);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: radial-gradient(
+      1200px 600px at 15% -15%,
+      rgba(23, 60, 114, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 400px at 85% -20%,
+      rgba(191, 44, 58, 0.2),
+      transparent 55%
+    ),
+    linear-gradient(120deg, #f7f7f8 0%, #eceef2 45%, #f7f7f8 100%);
+  color: var(--ink-900);
+  font-family: var(--font-body), "Times New Roman", serif;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+.section-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    120deg,
+    rgba(10, 16, 32, 0.06),
+    rgba(10, 16, 32, 0.06) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  opacity: 0.35;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 26, 51, 0.15);
+  box-shadow: 0 20px 50px rgba(10, 16, 32, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.display-text {
+  font-family: var(--font-display), "Bebas Neue", "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+}

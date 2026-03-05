@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - flutter-sdk/**
+    - .codex-home/**
+    - .dart-tool-home/**
+
+linter:
+  rules:
+    prefer_single_quotes: true

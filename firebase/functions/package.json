@@ -1,0 +1,20 @@
+{
+  "name": "snapcall-functions",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "lint": "echo \"Add linting in CI\"",
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions",
+    "backfill:history": "node scripts/backfill_game_history.js",
+    "smoke:e2e": "node scripts/smoke_e2e.js",
+    "alerts:setup": "bash scripts/setup_alerting.sh"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.7.0",
+    "firebase-functions": "^7.0.6"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="128" fill="#0a1020"/>
+  <circle cx="256" cy="256" r="168" fill="#f7f4ee"/>
+  <path d="M256 116l34 70 77 11-56 55 13 78-68-36-68 36 13-78-56-55 77-11z" fill="#c83a3a"/>
+  <text x="256" y="320" text-anchor="middle" font-size="120" font-family="Bebas Neue, Arial" fill="#0a1020">C</text>
+</svg>

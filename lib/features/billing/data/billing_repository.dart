@@ -1,0 +1,3 @@
+class BillingRepository {
+  const BillingRepository();
+}

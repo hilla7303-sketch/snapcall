@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isParticipant(gameId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/games/$(gameId)/participants/$(request.auth.uid));
+    }
+
+    function participantRole(gameId) {
+      return get(/databases/$(database)/documents/games/$(gameId)/participants/$(request.auth.uid)).data.role;
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow read, update: if signedIn() && request.auth.uid == uid;
+
+      match /gameHistory/{gameId} {
+        allow read, create, update: if signedIn() && request.auth.uid == uid;
+        allow delete: if false;
+      }
+    }
+
+    match /teams/{teamId} {
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow read, update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /players/{playerId} {
+        allow read, create, update, delete: if signedIn() &&
+          get(/databases/$(database)/documents/teams/$(teamId)).data.ownerUid == request.auth.uid;
+      }
+    }
+
+    match /gameCodes/{gameCode} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.createdByUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /games/{gameId} {
+      allow read: if isParticipant(gameId);
+      allow create: if signedIn() && request.resource.data.createdByUid == request.auth.uid;
+      allow update: if false;
+
+      match /participants/{uid} {
+        allow read: if isParticipant(gameId);
+        allow create, update: if signedIn() && request.auth.uid == uid;
+      }
+
+      match /submissions/{submissionId} {
+        allow read: if isParticipant(gameId);
+        allow create: if isParticipant(gameId) && participantRole(gameId) == 'spotter';
+        allow update: if false;
+        allow delete: if isParticipant(gameId) &&
+          participantRole(gameId) == 'spotter' &&
+          resource.data.createdByUid == request.auth.uid &&
+          resource.data.status == 'pending';
+      }
+
+      match /plays/{playId} {
+        allow read: if isParticipant(gameId);
+        allow create, update: if false;
+        allow delete: if false;
+      }
+
+      match /stats/{side} {
+        allow read: if isParticipant(gameId);
+        allow create, update: if false;
+        allow delete: if false;
+
+        match /players/{playerId} {
+          allow read: if isParticipant(gameId);
+          allow create, update: if false;
+          allow delete: if false;
+        }
+      }
+
+      match /rosters/{side}/players/{playerId} {
+        allow read: if isParticipant(gameId);
+        allow create: if isParticipant(gameId) && participantRole(gameId) == 'announcer';
+        allow update, delete: if false;
+      }
+    }
+  }
+}
